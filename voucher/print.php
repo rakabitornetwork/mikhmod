@@ -153,6 +153,45 @@ table.voucher {
   height:30px;
   margin-top:1px;
 }
+<?php if ($small == "a4" && $userp == "") { ?>
+@page { size: A4 portrait; margin: 0; }
+.p56 {
+  box-sizing: border-box;
+  width: 210mm;
+  height: 296.5mm;
+  padding: 6mm 5mm;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, 50mm);
+  grid-template-rows: repeat(14, 20.3mm);
+  page-break-after: always;
+}
+.p56:last-of-type { page-break-after: auto; }
+.v56 {
+  box-sizing: border-box;
+  margin: 0 -0.2mm -0.2mm 0;
+  padding: 1.2mm 2mm;
+  border: 0.2mm dashed #777;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.v56-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.v56-code {
+  text-align: center;
+  font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
+  font-weight: bold;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+<?php } ?>
 		</style>
 	</head>
 	<body onload="window.print()">
@@ -194,7 +233,12 @@ table.voucher {
 if ($userp != "") {
   include('./template-thermal.php');
 } else {
-  if ($small == "yes") {
+  if ($small == "a4") {
+    // 56 voucher per lembar A4
+    if ($i % 56 == 0) echo "<div class='p56'>";
+    include('./template-a4.php');
+    if ($i % 56 == 55 || $num == $TotalReg) echo "</div>";
+  } elseif ($small == "yes") {
     include('./template-small.php');
   } else {
     include('./template.php');

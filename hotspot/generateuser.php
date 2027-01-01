@@ -317,6 +317,7 @@ date_default_timezone_set($_SESSION['timezone']);
     <a class="btn bg-secondary" title="Print Default" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=no&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print ?></a>
     <a class="btn bg-danger" title="Print QR" href="./voucher/print.php?id=<?= $urlprint; ?>&qr=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-qrcode"></i> <?= $_print_qr ?></a>
     <a class="btn bg-info" title="Print Small" href="./voucher/print.php?id=<?= $urlprint; ?>&small=yes&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> <?= $_print_small ?></a>
+    <a class="btn bg-info" title="Print A4, 56 voucher per lembar" href="./voucher/print.php?id=<?= $urlprint; ?>&small=a4&session=<?= $session; ?>" target="_blank"> <i class="fa fa-print"></i> A4 (56)</a>
 </div>
 <table class="table">
   <tr>
