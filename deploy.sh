@@ -15,7 +15,7 @@ KEEP_BACKUPS=5
 PRESERVE=(
   include/config.php include/theme.php include/lang.php include/quickbt.php
   voucher/template.php voucher/template-small.php voucher/template-thermal.php
-  voucher/template-a4.php voucher/temp.php
+  voucher/temp.php
 )
 
 info() { printf '%s\n' "==> $*"; }

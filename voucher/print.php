@@ -154,45 +154,43 @@ table.voucher {
   margin-top:1px;
 }
 <?php if ($small == "a4" && $userp == "") { ?>
-@page { size: A4 portrait; margin: 0; }
+@page { size: A4 landscape; margin: 0; }
 .p56 {
   box-sizing: border-box;
-  width: 210mm;
-  height: 296.5mm;
-  padding: 6mm 5mm;
+  width: 297mm;
+  height: 209.5mm;
+  padding: 4.5mm 5mm;
   overflow: hidden;
   display: grid;
-  grid-template-columns: repeat(4, 50mm);
-  grid-template-rows: repeat(14, 20.3mm);
+  grid-template-columns: repeat(7, 41mm);
+  grid-template-rows: repeat(8, 25mm);
   page-break-after: always;
 }
 .p56:last-of-type { page-break-after: auto; }
-.v56 {
-  box-sizing: border-box;
-  margin: 0 -0.2mm -0.2mm 0;
-  padding: 1.2mm 2mm;
-  border: 0.2mm dashed #777;
+.c56 {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
 }
-.v56-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 7.5pt;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.v56-code {
-  text-align: center;
-  font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
-  font-weight: bold;
-  line-height: 1.25;
-  white-space: nowrap;
-}
+.v56 { flex: none; line-height: normal; }
+.v56 > table { vertical-align: top; }
 <?php } ?>
 		</style>
+<?php if ($small == "a4" && $userp == "") { ?>
+		<script>
+// Kecilkan tiap voucher supaya pas di kotaknya, sebelum dialog cetak terbuka.
+window.addEventListener('load', function () {
+  document.querySelectorAll('.v56').forEach(function (v) {
+    var c = v.parentNode;
+    var s = Math.min(c.clientWidth / v.offsetWidth, c.clientHeight / v.offsetHeight);
+    v.style.transform = 'scale(' + s + ')';
+  });
+});
+		</script>
+<?php } ?>
 	</head>
 	<body onload="window.print()">
 
@@ -234,9 +232,11 @@ if ($userp != "") {
   include('./template-thermal.php');
 } else {
   if ($small == "a4") {
-    // 56 voucher per lembar A4
+    // 56 voucher per lembar A4, memakai template Default
     if ($i % 56 == 0) echo "<div class='p56'>";
-    include('./template-a4.php');
+    echo "<div class='c56'><div class='v56'>";
+    include('./template.php');
+    echo "</div></div>";
     if ($i % 56 == 55 || $num == $TotalReg) echo "</div>";
   } elseif ($small == "yes") {
     include('./template-small.php');
